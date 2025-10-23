@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View library.rental View List -->
+    <record id="view_library_rental_list" model="ir.ui.view">
+        <field name="name">view.library.rental.list</field>
+        <field name="model">library.rental</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="book_id" optional="show"/>
+                <field name="borrower_id" optional="show"/>
+                <field name="rental_date" optional="show"/>
+                <field name="return_date" optional="show"/>
+                <field name="state" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- View library.rental form -->
+    <record id="view_library_rental_form" model="ir.ui.view">
+        <field name="name">view.library.rental.form</field>
+        <field name="model">library.rental</field>
+        <field name="arch" type="xml">
+            <form string="Library Rental">
+                <header>
+                        <button name="action_confirm_rental" type="object" string="Confirm Rental" class="btn-success" invisible="state != 'draft'"/>
+                        <button name="action_return_rental" type="object" string="Return Rental" class="btn-success" invisible="state in ['draft','returned']"/>
+                        <button name="action_lost_book" type="object" string="Lost" class="btn-dinger" invisible="state in ['draft','returned','lost']"/>
+                    <field nolabel="1" name="state" widget="statusbar" statusbar_visible="draft,rented,returned"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="book_id"/>
+                        <h1>
+                            <field name="book_id" placeholder="Book..." options="{'no_create':True}"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="borrower_id" options="{'no_create':True}" />
+                            <field name="rental_date" />
+                        </group>
+                        <group>
+                            <field name="return_date" />
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- View library.rental search -->
+    <record id="view_library_rental_search" model="ir.ui.view">
+        <field name="name">view.library.rental.search</field>
+        <field name="model">library.rental</field>
+        <field name="arch" type="xml">
+            <search>
+                <group expand="1" string="Group By">
+                    <filter string="Book" name="book_id" domain="[]" context="{'group_by':'book_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action library.rental -->
+    <record id="action_library_rental" model="ir.actions.act_window">
+        <field name="name">Library Rental</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">library.rental</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                There is no examples click here to add new Library Rental.
+            </p>
+        </field>
+    </record>
+    <menuitem
+            id="library_rental_menu"
+            name="Rentals"
+            parent="library_management.menu_library_management_root"
+            action="action_library_rental"
+            sequence="12"/>
+</odoo>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_library_management_root" name="Library" sequence="10"/>
+        <menuitem id="library_book_menu" parent="menu_library_management_root" name="Books" sequence="11"/>
+        <menuitem id="library_author_menu" name="Authors" parent="menu_library_management_root" sequence="12"/>
+        <menuitem id="library_rental_menu" name="Rentals" parent="menu_library_management_root" sequence="12"/>
+        <menuitem
+            id="library_book_service_menu"
+            name="Book Services"
+            parent="menu_library_management_root"
+            sequence="17"/>
+</odoo>

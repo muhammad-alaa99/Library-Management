@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View library.book.service View List -->
+    <record id="view_library_book_service_list" model="ir.ui.view">
+        <field name="name">view.library.book.service.list</field>
+        <field name="model">library.book.service</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="book_id"/>
+                <field name="borrower_id"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- View library.book.service form -->
+    <record id="view_library_book_service_form" model="ir.ui.view">
+        <field name="name">view.library.book.service.form</field>
+        <field name="model">library.book.service</field>
+        <field name="arch" type="xml">
+            <form string="Library Book Service">
+                <header>
+                    <button name="action_create_invoice" type="object" string="Create Invoice" class="btn-primary" groups="library_management.group_library_manager"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoices"  type="object" class="oe_stat_button" icon="fa-folder-open" invisible=" not borrower_id ">
+                            <field name="invoce_count" string="Invoice" widget="statinfo"/>
+                            </button>
+                    </div>
+                    <group>
+                        <field name="book_id" placeholder="Name..."/>
+                        <field name="borrower_id" placeholder="Name..."/>
+                    </group>
+
+                    <notebook>
+                        <page string="Service">
+                            <field name="sercice_lines_ids">
+                                <list editable="top">
+                                    <field name="service_id" optional="show"/>
+                                    <field name="service_qty" optional="show"/>
+                                    <field name="price" optional="show"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- View library.book.service search -->
+    <record id="view_library_book_service_search" model="ir.ui.view">
+        <field name="name">view.library.book.service.search</field>
+        <field name="model">library.book.service</field>
+        <field name="arch" type="xml">
+            <search>
+                <group expand="1" string="Group By">
+                    <filter string="Name" name="book_id" domain="[]" context="{'group_by':'book_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action library.book.service -->
+    <record id="action_library_book_service" model="ir.actions.act_window">
+        <field name="name">Library Book Service</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">library.book.service</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="oe_view_nocontent_create">
+                There is no examples click here to add new Library Book Service.
+            </p>
+        </field>
+    </record>
+    <menuitem id="library_book_service_menu" name="Book Services" parent="library_management.menu_library_management_root" action="action_library_book_service" sequence="17"/>
+</odoo>
